@@ -51,36 +51,21 @@ def generer_grille(fichier, nom_feuille):
     
     return grille
 
-def generer_horaire():
-
-    grille = generer_grille("template/horaire.xlsx", "groupe1")
-
-    with open("./wiki/horaire-groupe1.md", "w") as f:
-        # Écrire le titre de la page
-        f.write("# Horaire du cours de support technique\n")
-        f.writelines(grille)
-
-
-def generer_horaire_eleve():
-
-    grille = generer_grille("template/horaire_eleve.xlsx", "Sheet1")
-
-    with open("./wiki/horaire-eleve.md", "w") as f:
-        # Écrire le titre de la page
-        f.write("# Horaire simulation de formation\n")
-        f.writelines(grille)
 
 def generer_billeterie():
     intro = '''
 # Utilisation d'une billeterie  
 
-Dans ce cours, nous utiliserons __Notion__ comme système de billeterie.  
+Dans ce cours, nous utiliserons __Zammad__ comme système de billeterie.  
 
 ## Comment y accéder?  
 
-Chaque équipe utilisera une billeterie différente. 
+[Billeterie Zammad](https://billets.profinfo.ca)  
 
-Voici les liens pour y accéder :'''
+Code utilisateur : votre courriel (format 9999999@etudiant.cegepvicto.ca)  
+Mot de passe : **Support2027**  
+
+Voici les équipes (vous travaillerez en équipe toute la session) :'''
     
     billeteries = generer_grille("template/billeterie.xlsx", "liste")
 
@@ -89,9 +74,5 @@ Voici les liens pour y accéder :'''
         f.write("\n\n")
         f.writelines(billeteries)
 
-print("Générer la page de l'horaire")
-generer_horaire()
-print("Générer la page de l'horaire pour les élèves")
-generer_horaire_eleve()
 print("Générer la page de la billeterie")
 generer_billeterie()
